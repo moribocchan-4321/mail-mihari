@@ -236,7 +236,10 @@ def main():
 # 接続系の一時障害とみなすエラー文言(2026-11-13: BIGLOBEがGitHub側IPを弾いた実例
 # "command: LOGIN => socket error: EOF" に対応。5分ごとのエラー通知スパムを防ぐ)
 TRANSIENT_MARKERS = ("socket error", "EOF", "timed out", "timeout",
-                     "Connection reset", "Connection refused", "getaddrinfo")
+                     "Connection reset", "Connection refused", "getaddrinfo",
+                     # 2026-12-25: BIGLOBEが突然「Invalid user name or password」を返し始めた実例。
+                     # パスワード変更していなければサーバー側の認証拒否/ロックなので、同じ絞り込み通知で扱う
+                     "Invalid user name or password", "AUTHENTICATIONFAILED", "LOGIN failed")
 
 if __name__ == "__main__":
     prev_fails = (load_state() or {}).get("fail_count", 0)
